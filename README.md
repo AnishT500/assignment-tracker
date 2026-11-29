@@ -1,39 +1,32 @@
 # Assignment Tracker
+A web app for keeping track of assignments, due dates, and weekly deadlines.
 
-## Project Goal
-A web application that helps students track assignments, recurring weekly deadlines, and completion status in one centralized dashboard.
+## The Problem
+My assignments are spread across different course pages, so it can be hard to see what’s due next. I want one place to see what I still need to finish and keep track of assignments that repeat every week.
 
-## MVP Scope
-- Add assignments with a name, due date, and weekly repeat option
-- Delete assignments from the list
-- Mark assignments as complete and view upcoming deadlines (sorted soonest first)
-- Set recurring weekly deadlines (automatically generating next week's incomplete occurrence when marked complete)
-- Save and load assignment data persistently in the browser using localStorage
+## How It Works
+The plan is to let students add assignments with a name and due date, then show them in order of what’s due first. Students will be able to complete or delete assignments. Completing a weekly assignment will create a new incomplete copy due seven days after the original due date. The browser will save the list so it’s still there after a refresh.
 
-## Future Plans (Schedule - V2.0+)
-- Automated text reminders
-- Automated phone calls
-- Advanced study planning for exams and projects
+[Eisenhower Matrix](./eisenhower-matrix.pdf)
+
+[System Diagram](./assignment-tracker-system.png)
 
 ## Tech Stack
-- **Languages:** JavaScript, HTML, CSS
-- **Framework:** Next.js
-- **Libraries:** date-fns for handling dates and recurring assignments
-- **Data Storage:** Browser localStorage to save assignment information
-- **Development Tools:** VS Code, Git, GitHub
-- **Hosting:** Vercel
-- **External APIs:** None needed for the MVP, potentially Twilio for future text/phone reminders
+- JavaScript, HTML, and CSS
+- Next.js and React for the dashboard
+- Node.js and npm for running the app locally
+- Browser `localStorage` for saving assignments
+- VS Code, Git, and GitHub for development and version control
 
-## Build Plan
-1. Set up the GitHub repository and Next.js project.
-2. Create the basic website layout.
-3. Add a form for entering assignments and due dates.
-4. Display assignments sorted by their due dates.
-5. Add the ability to mark assignments complete or delete them.
-6. Implement recurring weekly assignments.
-7. Save assignment information using `localStorage`.
-8. Test the website, fix bugs, and improve the design.
+## Setup
+The app is still in development. Local setup instructions and a working example will be added once the dashboard is running.
 
-## Design Documents
-- [Eisenhower Matrix](./eisenhower-matrix.pdf)
-- [System Diagram](./assignment-tracker-system.png)
+## Roadmap
+- [x] Create the GitHub repository and add the planning documents
+- [ ] Set up Next.js and build the empty dashboard
+- [ ] Add assignments and sort them by due date
+- [ ] Let users complete and delete assignments
+- [ ] Create the next occurrence of a weekly assignment
+- [ ] Save and reload assignments in the browser
+- [ ] Add study planning for exams and projects
+- [ ] Test setup from a fresh clone and record the walkthrough
