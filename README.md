@@ -9,7 +9,7 @@ Add assignments with a name and due date. The dashboard shows them in order of w
 
 [Eisenhower Matrix](./eisenhower-matrix.pdf)
 
-[System Diagram](./assignment-tracker-system.png)
+![System Diagram](./assignment-tracker-system.png)
 
 ## Tech Stack
 - JavaScript, HTML, and CSS
