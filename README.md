@@ -49,6 +49,10 @@ Add an assignment called Math Homework with a due date of December 3, 2026. Chec
 - [x] Add study planning for exams and projects
 - [x] Test setup from a fresh clone and record the walkthrough
 
+## Future release features
+- [ ] Automated text reminders
+- [ ] Automated phone calls
+
 [Eisenhower Matrix](./eisenhower-matrix.pdf)
 
 ## Demo
