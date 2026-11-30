@@ -48,7 +48,7 @@ Open the app. The page displays **Assignment Tracker** and **No assignments yet.
 - [x] Set up Next.js and build the empty dashboard
 - [x] Add assignments and sort them by due date
 - [x] Let users complete and delete assignments
-- [ ] Create the next occurrence of a weekly assignment
+- [x] Create the next occurrence of a weekly assignment
 - [ ] Save and reload assignments in the browser
 - [ ] Add study planning for exams and projects
 - [ ] Test setup from a fresh clone and record the walkthrough

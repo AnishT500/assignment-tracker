@@ -22,42 +22,62 @@ export default function Home() {
       id: crypto.randomUUID(),
       name,
       dueDate,
+      weekly: form.elements.weekly.checked,
       completed: false,
     };
 
     const updatedAssignments = assignments.slice();
     updatedAssignments.push(assignment);
 
-    // Dates put the year first, so we can sort them without converting them.
-    updatedAssignments.sort((first, second) => {
-      const firstDate = first.dueDate;
-      const secondDate = second.dueDate;
-
-      return firstDate.localeCompare(secondDate, undefined, {
-        numeric: true,
-      });
-    });
-
+    sortByDate(updatedAssignments);
     setAssignments(updatedAssignments);
     form.reset();
   }
 
+  function sortByDate(list) {
+    list.sort((first, second) => {
+      return first.dueDate.localeCompare(second.dueDate, undefined, { numeric: true });
+    });
+  }
+
+  function nextWeek(dueDate) {
+    const date = new Date(dueDate);
+
+    // Use UTC so the date stays the same in every time zone.
+    date.setUTCDate(date.getUTCDate() + 7);
+    return date.toISOString().split("T")[0];
+  }
+
   function completeAssignment(id) {
+    const nextId = crypto.randomUUID();
     setAssignments((currentAssignments) => {
       const updatedAssignments = [];
 
       for (const assignment of currentAssignments) {
-        if (assignment.id === id) {
+        // Only complete each assignment once so it can't create two weekly copies.
+        if (assignment.id === id && !assignment.completed) {
           const completedAssignment = {
             ...assignment,
             completed: true,
           };
           updatedAssignments.push(completedAssignment);
+
+          if (assignment.weekly) {
+            const nextAssignment = {
+              id: nextId,
+              name: assignment.name,
+              dueDate: nextWeek(assignment.dueDate),
+              weekly: true,
+              completed: false,
+            };
+            updatedAssignments.push(nextAssignment);
+          }
         } else {
           updatedAssignments.push(assignment);
         }
       }
 
+      sortByDate(updatedAssignments);
       return updatedAssignments;
     });
   }
@@ -87,6 +107,11 @@ export default function Home() {
         <label htmlFor="dueDate">Due date</label>
         <input id="dueDate" name="dueDate" type="date" required />
 
+        <label>
+          <input type="checkbox" name="weekly" />
+          Repeat weekly
+        </label>
+
         <button type="submit">Add assignment</button>
       </form>
 
@@ -97,6 +122,7 @@ export default function Home() {
           {assignments.map((assignment) => (
             <li key={assignment.id}>
               {assignment.name} — Due {assignment.dueDate}
+              {assignment.weekly && <span> (Weekly)</span>}
 
               {assignment.completed ? (
                 <span> (Complete)</span>
