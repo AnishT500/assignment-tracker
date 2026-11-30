@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import StudyPlan from "./StudyPlan";
 
 export default function Home() {
   const [assignments, setAssignments] = useState([]);
@@ -128,6 +129,22 @@ export default function Home() {
     });
   }
 
+  function saveSteps(id, steps) {
+    setAssignments((currentAssignments) => {
+      const list = [];
+
+      for (const assignment of currentAssignments) {
+        if (assignment.id === id) {
+          list.push({ ...assignment, steps });
+        } else {
+          list.push(assignment);
+        }
+      }
+
+      return list;
+    });
+  }
+
   return (
     <main>
       <h1>Assignment Tracker</h1>
@@ -173,6 +190,11 @@ export default function Home() {
               >
                 Delete
               </button>
+
+              <StudyPlan
+                steps={assignment.steps || []}
+                saveSteps={(steps) => saveSteps(assignment.id, steps)}
+              />
             </li>
           ))}
         </ul>
