@@ -22,6 +22,7 @@ export default function Home() {
       id: crypto.randomUUID(),
       name,
       dueDate,
+      completed: false,
     };
 
     const updatedAssignments = assignments.slice();
@@ -39,6 +40,40 @@ export default function Home() {
 
     setAssignments(updatedAssignments);
     form.reset();
+  }
+
+  function completeAssignment(id) {
+    setAssignments((currentAssignments) => {
+      const updatedAssignments = [];
+
+      for (const assignment of currentAssignments) {
+        if (assignment.id === id) {
+          const completedAssignment = {
+            ...assignment,
+            completed: true,
+          };
+          updatedAssignments.push(completedAssignment);
+        } else {
+          updatedAssignments.push(assignment);
+        }
+      }
+
+      return updatedAssignments;
+    });
+  }
+
+  function deleteAssignment(id) {
+    setAssignments((currentAssignments) => {
+      const remainingAssignments = [];
+
+      for (const assignment of currentAssignments) {
+        if (assignment.id !== id) {
+          remainingAssignments.push(assignment);
+        }
+      }
+
+      return remainingAssignments;
+    });
   }
 
   return (
@@ -62,6 +97,24 @@ export default function Home() {
           {assignments.map((assignment) => (
             <li key={assignment.id}>
               {assignment.name} — Due {assignment.dueDate}
+
+              {assignment.completed ? (
+                <span> (Complete)</span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => completeAssignment(assignment.id)}
+                >
+                  Complete
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => deleteAssignment(assignment.id)}
+              >
+                Delete
+              </button>
             </li>
           ))}
         </ul>
