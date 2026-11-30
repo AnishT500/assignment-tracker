@@ -1,9 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Home() {
   const [assignments, setAssignments] = useState([]);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("assignments");
+
+      if (saved !== null) {
+        const list = JSON.parse(saved);
+        if (Array.isArray(list)) {
+          setAssignments(list);
+        }
+      }
+    } catch {
+      // If saved data can't be read, start with an empty list.
+    }
+
+    setLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    // Wait for the saved list to load so we don't overwrite it with an empty list.
+    if (!loaded) {
+      return;
+    }
+
+    try {
+      const saved = JSON.stringify(assignments);
+      localStorage.setItem("assignments", saved);
+    } catch {
+      // The list can still be used if the browser blocks storage.
+    }
+  }, [assignments, loaded]);
 
   function addAssignment(event) {
     event.preventDefault();
